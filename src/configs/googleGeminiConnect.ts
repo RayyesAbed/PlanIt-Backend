@@ -1,30 +1,20 @@
-import { GenerativeModel, GoogleGenerativeAI } from "@google/generative-ai";
+import { GoogleGenAI } from "@google/genai";
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 
-let cachedModel: GenerativeModel | null = null; // To improve performance by cachning the Gemini AI model
+if (!GEMINI_API_KEY) {
+  throw new Error("GEMINI_API_KEY is not set!");
+}
 
-const googleGeminiConnect = async () => {
-  if (cachedModel) {
-    return cachedModel;
-  }
+export const geminiAI = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
 
-  if (!GEMINI_API_KEY) {
-    throw new Error("GEMINI_API_KEY is not set!");
-  }
-
+export const googleGeminiConnect = async () => {
   try {
-    const googleGemini = new GoogleGenerativeAI(GEMINI_API_KEY);
+    await geminiAI.models.list();
 
-    cachedModel = googleGemini.getGenerativeModel({
-      model: "gemini-2.5-flash-preview-04-17",
-    });
-
-    return cachedModel;
+    console.log("Connected to Gemini AI successfully");
   } catch (error) {
     console.error("Error connecting to Google Gemini:", error);
     process.exit(1);
   }
 };
-
-export default googleGeminiConnect;
