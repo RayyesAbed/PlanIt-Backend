@@ -7,6 +7,7 @@ import { initGeoLite } from "./src/configs/geolite";
 import seedSubscriptions from "./src/seed/seedSubscriptions";
 import sentryConfig from "./src/configs/sentryConfig";
 import * as Sentry from "@sentry/node";
+import { googleGeminiConnect } from "./src/configs/googleGeminiConnect";
 
 const launchBackendServer = async () => {
   loadSecrets();
@@ -18,6 +19,8 @@ const launchBackendServer = async () => {
   await mongooseConnect();
 
   await seedSubscriptions();
+
+  await googleGeminiConnect();
 
   await deleteUnverifiedEmails.start();
 
