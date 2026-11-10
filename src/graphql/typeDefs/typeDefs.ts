@@ -32,6 +32,13 @@ const typeDefs = `#graphql
         repeatEveryInterval: Int
     }
 
+    type Story {
+        _id: String!
+        title: String!
+        description: String!
+        tasks: [Task]
+    }
+
     input TaskInput {
         _id: String
         name: String!
