@@ -8,6 +8,7 @@ import deleteItem from "../../generics/deleteItem";
 import { ContextValue } from "../../types/graphqlTypes";
 import handleTaskPoints from "../../features/tasks/utils/handleTaskPoints";
 import markLateTasks from "../../features/tasks/utils/markLateTasks";
+import Story from "../../schemas/Story";
 
 const resolvers = {
   Query: {
@@ -22,6 +23,17 @@ const resolvers = {
       const userTask = await Task.findOne({ userId: contextValue?.user._id });
       await markLateTasks(contextValue?.user._id);
       return userTask?.list;
+    },
+    getUserStories: async (
+      _: any,
+      __: any,
+      contextValue: ContextValue | null,
+    ) => {
+      const userStories = await Story.findOne({
+        userId: contextValue?.user._id,
+      });
+
+      return userStories?.stories;
     },
   },
   Mutation: {
