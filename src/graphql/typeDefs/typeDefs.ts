@@ -56,6 +56,7 @@ const typeDefs = `#graphql
     type Query {
         getUserData: User
         getUserTasks: [Task]
+        getUserStories: [Story]
     }
 
     type Mutation {
