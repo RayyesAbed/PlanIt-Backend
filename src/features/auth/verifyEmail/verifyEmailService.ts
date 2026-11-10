@@ -2,6 +2,7 @@ import verifyJWT from "../services/common/verifyJWT";
 import getAndRevokeRedisKey from "../services/common/getAndRevokeRedisKey";
 import User from "../../../schemas/User";
 import Task from "../../../schemas/Task";
+import Story from "../../../schemas/Story";
 
 const verifyEmailService = async (token: string) => {
   const payload = verifyJWT(token);
@@ -18,6 +19,10 @@ const verifyEmailService = async (token: string) => {
   });
 
   await Task.create({
+    userId: user._id,
+  });
+
+  await Story.create({
     userId: user._id,
   });
 };
