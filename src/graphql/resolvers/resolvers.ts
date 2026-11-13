@@ -9,7 +9,7 @@ import { ContextValue } from "../../types/graphqlTypes";
 import handleTaskPoints from "../../features/tasks/utils/handleTaskPoints";
 import markLateTasks from "../../features/tasks/utils/markLateTasks";
 import Story from "../../schemas/Story";
-import generateStoryTemplate from "../../features/stories/generateStoryTemplate";
+import generateStoryPromptTemplate from "../../features/stories/utils/generateStoryPromptTemplate";
 import { geminiAI } from "../../configs/googleGeminiConnect";
 import { storyDTO } from "../../features/stories/storyDTO";
 
@@ -118,7 +118,7 @@ const resolvers = {
       args: any,
       contextValue: ContextValue | null,
     ) => {
-      const storyTemplate = generateStoryTemplate(args.input);
+      const storyTemplate = generateStoryPromptTemplate(args.input);
 
       const generatedStory = await geminiAI.models.generateContent({
         model: "gemini-3.5-flash-lite",
