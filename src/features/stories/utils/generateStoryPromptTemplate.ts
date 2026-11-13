@@ -1,4 +1,4 @@
-const generateStoryTemplate = (storyPrompt: string) => {
+const generateStoryPromptTemplate = (storyPrompt: string) => {
   const today = new Date();
 
   return `
@@ -104,4 +104,4 @@ const generateStoryTemplate = (storyPrompt: string) => {
 `;
 };
 
-export default generateStoryTemplate;
+export default generateStoryPromptTemplate;
