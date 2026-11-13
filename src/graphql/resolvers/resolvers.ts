@@ -9,6 +9,9 @@ import { ContextValue } from "../../types/graphqlTypes";
 import handleTaskPoints from "../../features/tasks/utils/handleTaskPoints";
 import markLateTasks from "../../features/tasks/utils/markLateTasks";
 import Story from "../../schemas/Story";
+import generateStoryTemplate from "../../features/stories/generateStoryTemplate";
+import { geminiAI } from "../../configs/googleGeminiConnect";
+import { storyDTO } from "../../features/stories/storyDTO";
 
 const resolvers = {
   Query: {
@@ -108,6 +111,28 @@ const resolvers = {
           },
         },
       );
+    },
+
+    generateStory: async (
+      _: any,
+      args: any,
+      contextValue: ContextValue | null,
+    ) => {
+      const storyTemplate = generateStoryTemplate(args.input);
+
+      const generatedStory = await geminiAI.models.generateContent({
+        model: "gemini-3.5-flash-lite",
+        contents: storyTemplate,
+        config: {
+          responseMimeType: "application/json",
+        },
+      });
+
+      const generatedStoryJSONString = generatedStory.text!;
+
+      const generatedStoryDTO: storyDTO = JSON.parse(generatedStoryJSONString);
+
+      await addItem(Story as Model<any>, contextValue, generatedStoryDTO);
     },
   },
 };
