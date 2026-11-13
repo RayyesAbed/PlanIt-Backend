@@ -39,6 +39,10 @@ const typeDefs = `#graphql
         tasks: [Task]
     }
 
+    input StoryInput {
+        prompt: String
+    }
+
     input TaskInput {
         _id: String
         name: String!
@@ -64,6 +68,8 @@ const typeDefs = `#graphql
         editTask(input: TaskInput): Task
         deleteTask(input: TaskInput): Task
         completeTask(input: TaskInput): Task
+
+        generateStory(input: StoryInput): ID
     }
 
 `;
