@@ -3,7 +3,7 @@ import { SingleTaskSchema } from "./Task";
 
 const StorySchema = new mongoose.Schema({
   userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
-  stories: [
+  list: [
     {
       title: {
         type: String,
