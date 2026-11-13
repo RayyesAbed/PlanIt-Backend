@@ -36,7 +36,7 @@ const resolvers = {
         userId: contextValue?.user._id,
       });
 
-      return userStories?.stories;
+      return userStories?.list;
     },
   },
   Mutation: {
