@@ -134,6 +134,16 @@ const resolvers = {
 
       await addItem(Story as Model<any>, contextValue, generatedStoryDTO);
     },
+
+    deleteStory: async (
+      _: any,
+      args: any,
+      contextValue: ContextValue | null,
+    ) => {
+      const storyId = args.input;
+
+      await deleteItem(Story as Model<any>, contextValue, storyId);
+    },
   },
 };
 
