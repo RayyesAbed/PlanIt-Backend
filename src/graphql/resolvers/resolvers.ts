@@ -118,7 +118,7 @@ const resolvers = {
       args: any,
       contextValue: ContextValue | null,
     ) => {
-      const storyTemplate = generateStoryPromptTemplate(args.input);
+      const storyTemplate = generateStoryPromptTemplate(args.input.prompt);
 
       const generatedStory = await geminiAI.models.generateContent({
         model: "gemini-3.5-flash-lite",
