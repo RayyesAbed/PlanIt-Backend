@@ -43,7 +43,7 @@ const startApolloServer = async () => {
 
         try {
           const payload = verifyJWT(token);
-          const user = await User.findById(payload.userId).populate(
+          const user = await User.findById(payload.sub).populate(
             "subscription",
           );
 
