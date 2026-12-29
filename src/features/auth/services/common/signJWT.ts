@@ -16,7 +16,7 @@ const signJWT = (
     const { JWT_SECRET } = loadSecrets();
     const token = jwt.sign(
       {
-        userId: userId,
+        sub: userId,
         lang: credentialsDTO.preferredLanguage,
         purpose: jwtSignPurpose,
       },
