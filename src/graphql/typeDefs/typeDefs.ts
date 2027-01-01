@@ -17,6 +17,15 @@ const typeDefs = `#graphql
         picture: String
     }
 
+    input UserInput {
+        name: String
+        toBeConfirmedEmail: String
+        preferredLanguage: String
+        password: String
+        didSet2FA: Boolean
+        subscriptionPlan: String
+    }
+
     type Task {
         _id: String!
         name: String!
@@ -68,6 +77,8 @@ const typeDefs = `#graphql
     }
 
     type Mutation {
+        updateUserData(input: UserInput): ID
+
         addTask(input: TaskInput): Task
         editTask(input: TaskInput): Task
         deleteTask(input: TaskInput): Task
