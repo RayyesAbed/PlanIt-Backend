@@ -1,17 +1,29 @@
 import nodemailer from "nodemailer";
+import loadSecrets from "./loadSecrets";
 
-// TODO: Replace the auth with a more solid option (like OAuth2) when deployed production
+const {
+  GMAIL_OAUTH_CLIENT_SECRET,
+  GMAIL_OAUTH_CLIENT_ID,
+  GMAIL_USER,
+  GMAIL_REFRESH_TOKEN,
+} = loadSecrets();
+
 const transporter = nodemailer.createTransport({
-  service: "gmail",
+  host: "smtp.gmail.com",
+  port: 465,
+  secure: true,
   auth: {
-    user: process.env.GMAIL_USER,
-    pass: process.env.GMAIL_PASSWORD,
+    type: "OAuth2",
+    clientId: GMAIL_OAUTH_CLIENT_ID,
+    clientSecret: GMAIL_OAUTH_CLIENT_SECRET,
+    user: GMAIL_USER,
+    refreshToken: GMAIL_REFRESH_TOKEN,
   },
 });
 
 const sendEmail = async (email: string, subject: string, html: string) => {
   const mailOptions = {
-    from: process.env.GMAIL_USER,
+    from: GMAIL_USER,
     to: email,
     subject: subject,
     html: html,
