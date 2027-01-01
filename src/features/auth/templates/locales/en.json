@@ -14,6 +14,14 @@
     "buttonText": "Reset my password",
     "footer": "Not you? Then you can safely ignore this email"
   },
+  "emailUpdate": {
+    "subject": "Update your email address",
+    "greeting": "Hey",
+    "bodyText": "You requested to update the email address on your account. Click the button below to confirm your new email address. This link expires in 15 minutes.",
+    "buttonText": "Update my email",
+    "footer": "If you didn't request this change, you can safely ignore this email.",
+    "end": "Happy journey"
+  },
   "dir": "ltr",
   "textAlign": "left"
 }

@@ -14,6 +14,14 @@
     "buttonText": "Passwort zurücksetzen",
     "footer": "Nicht du? Dann kannst du diese E-Mail ignorieren."
   },
+  "emailUpdate": {
+    "subject": "E-Mail-Adresse aktualisieren",
+    "greeting": "Hallo",
+    "bodyText": "Du hast beantragt, die E-Mail-Adresse deines Kontos zu ändern. Klicke auf die Schaltfläche unten, um deine neue E-Mail-Adresse zu bestätigen. Dieser Link ist 15 Minuten gültig.",
+    "buttonText": "E-Mail-Adresse aktualisieren",
+    "footer": "Falls du diese Änderung nicht beantragt hast, kannst du diese E-Mail ignorieren.",
+    "end": "Eine schöne Reise!"
+  },
   "dir": "ltr",
   "textAlign": "left"
 }
