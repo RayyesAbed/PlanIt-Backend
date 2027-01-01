@@ -12,6 +12,8 @@ import Story from "../../schemas/Story";
 import generateStoryPromptTemplate from "../../features/stories/utils/generateStoryPromptTemplate";
 import { geminiAI } from "../../configs/googleGeminiConnect";
 import { storyDTO } from "../../features/stories/storyDTO";
+import { UserInputType } from "../tsTypes/UserInput";
+import updateUserDataService from "../../features/auth/services/updateUserDataService";
 
 const resolvers = {
   Query: {
@@ -68,6 +70,13 @@ const resolvers = {
       await deleteItem(Task as Model<any>, contextValue, taskDTO);
 
       return args.input;
+    },
+    updateUserData: async (
+      _: any,
+      args: UserInputType,
+      contextValue: ContextValue | null,
+    ) => {
+      await updateUserDataService(contextValue?.user._id, args);
     },
     completeTask: async (
       _: any,
