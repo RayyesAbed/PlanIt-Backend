@@ -9,7 +9,7 @@ const verifyEmailService = async (token: string) => {
 
   await getAndRevokeRedisKey(payload.jti ?? "");
 
-  const user = await User.findById(payload.userId);
+  const user = await User.findById(payload.sub);
 
   if (!user) throw new Error("USER_NOT_FOUND");
 
