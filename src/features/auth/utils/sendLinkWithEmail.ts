@@ -8,7 +8,7 @@ const sendLinkWithEmail = async (
   userEmail: string,
   userLanguage: string,
   templateName: string,
-  token: string
+  token: string,
 ) => {
   const FRONTEND_URL = process.env.FRONTEND_URL;
 
@@ -17,7 +17,7 @@ const sendLinkWithEmail = async (
     "../",
     "templates",
     "locales",
-    `${userLanguage}.json`
+    `${userLanguage}.json`,
   );
 
   const translations = JSON.parse(await fs.readFile(localePath, "utf8")); // Read translations
@@ -32,6 +32,9 @@ const sendLinkWithEmail = async (
   } else if (templateName == "passwordReset") {
     emailVerificationLink = `${FRONTEND_URL}/password-reset?token=${token}`;
     t = translations.passwordReset; // access password reset
+  } else if (templateName == "emailUpdate") {
+    emailVerificationLink = `${FRONTEND_URL}/verify?token=${token}`;
+    t = translations.emailUpdate; // access email update
   }
 
   const html = await compileTemplate(templateName, {
