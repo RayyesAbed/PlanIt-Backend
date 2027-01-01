@@ -4,8 +4,10 @@ type AppSecrets = {
   GEMINI_API_KEY: string;
   AWS_S3_BUCKET: string;
   AWS_REGION: string;
+  GMAIL_OAUTH_CLIENT_ID: string;
+  GMAIL_OAUTH_CLIENT_SECRET: string;
   GMAIL_USER: string;
-  GMAIL_PASSWORD: string;
+  GMAIL_REFRESH_TOKEN: string;
   FAKE_USER_EMAIL: string;
   JWT_SECRET: string;
   REDIS_HOST: string;
